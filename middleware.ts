@@ -6,6 +6,7 @@ import {
   REF_COOKIE_MAX_AGE_SECONDS,
   REF_COOKIE_NAME,
 } from "@/lib/ambassadors/attribution";
+import { BOOKINGS_PAUSED_PATH, isBookingPathPaused } from "@/lib/bookings/pause";
 
 // Session refresh on every matched request. Server Components cannot
 // write cookies, so lib/supabase/server-client.ts swallows setAll and
@@ -17,6 +18,16 @@ import {
 // signed-in user suddenly failing auth-gated pages: /account bouncing
 // to login, or /admin 404ing via the super-admin gate.
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
+  // Emergency booking pause: booking and payment routes go to the
+  // holding page before anything else runs. 303 so a server-action
+  // POST lands on the page as a GET and never reaches the action.
+  if (isBookingPathPaused(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = BOOKINGS_PAUSED_PATH;
+    url.search = "";
+    return NextResponse.redirect(url, 303);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(env.supabaseUrl(), env.supabaseAnonKey(), {
