@@ -348,20 +348,8 @@ function PartnerPackage() {
               <p className="mt-3 text-h2">Be part of the fabric of the day.</p>
               <p className="mt-4 text-body text-ignite-ink">
                 Your logo on everything: name badges, the big screen, every email, our
-                socials, plus your place on this site. Three ways in, each with category
-                exclusivity:
+                socials, plus your place on this site, with category exclusivity.
               </p>
-              <ul className="mt-4 grid gap-2 text-body text-ignite-ink">
-                <li>
-                  <strong>Headline Partner</strong> · £3,500 + VAT (£4,200)
-                </li>
-                <li>
-                  <strong>Speakers&apos; Den Partner</strong> · £2,500 + VAT (£3,000)
-                </li>
-                <li>
-                  <strong>Partner</strong> · £1,000 + VAT (£1,200)
-                </li>
-              </ul>
               <p className="mt-4 text-small text-ignite-muted">
                 Partner deals are agreed directly with us and invoiced, not booked
                 online. A stand is booked separately via the normal exhibitor flow.
