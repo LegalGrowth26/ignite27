@@ -7,6 +7,7 @@ import {
   REF_COOKIE_NAME,
 } from "@/lib/ambassadors/attribution";
 import { BOOKINGS_PAUSED_PATH, isBookingPathPaused } from "@/lib/bookings/pause";
+import { isHiddenByLandingOnly } from "@/lib/site/landing-only";
 
 // Session refresh on every matched request. Server Components cannot
 // write cookies, so lib/supabase/server-client.ts swallows setAll and
@@ -18,6 +19,16 @@ import { BOOKINGS_PAUSED_PATH, isBookingPathPaused } from "@/lib/bookings/pause"
 // signed-in user suddenly failing auth-gated pages: /account bouncing
 // to login, or /admin 404ing via the super-admin gate.
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
+  // Postponement mode: the public site is the landing page only.
+  // Checked first so booking routes land on "/" too, not on the old
+  // holding page. 303 so a server-action POST arrives as a GET.
+  if (isHiddenByLandingOnly(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "";
+    return NextResponse.redirect(url, 303);
+  }
+
   // Emergency booking pause: booking and payment routes go to the
   // holding page before anything else runs. 303 so a server-action
   // POST lands on the page as a GET and never reaches the action.

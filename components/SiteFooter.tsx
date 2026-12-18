@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "./Container";
 import { LogoWordmark } from "./LogoWordmark";
+import { LANDING_ONLY } from "@/lib/site/landing-only";
 import { LEGAL_NAV } from "./nav-items";
 
 type FooterColumn = {
@@ -79,7 +80,9 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <LogoWordmark tone="dark" />
             <p className="mt-4 text-small text-white/70">
-              Thursday 21 January 2027. The Renaissance at Kelham Hall, Newark.
+              {LANDING_ONLY
+                ? "Smouldering, but the fire is not out. Merely postponed."
+                : "Thursday 21 January 2027. The Renaissance at Kelham Hall, Newark."}
             </p>
             <ul className="mt-6 flex items-center gap-3">
               {SOCIALS.map((s) => (
@@ -97,7 +100,7 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Footer" className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3 md:max-w-2xl">
-            {FOOTER_COLUMNS.map((col) => (
+            {(LANDING_ONLY ? [] : FOOTER_COLUMNS).map((col) => (
               <div key={col.heading}>
                 <h2 className="text-eyebrow uppercase text-ignite-red">{col.heading}</h2>
                 <ul className="mt-4 flex flex-col gap-2.5">

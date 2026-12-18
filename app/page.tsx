@@ -13,6 +13,7 @@ import {
   speakerInitials,
   type SpeakerCardData,
 } from "@/lib/speakers/queries";
+import { LANDING_ONLY } from "@/lib/site/landing-only";
 import { createSupabaseServiceClient } from "@/lib/supabase/service-client";
 import {
   BookingsNotOpenError,
@@ -95,7 +96,39 @@ const LAST_YEAR_PHOTOS: ReadonlyArray<{ src: string; alt: string; span?: string 
   { src: "/images/photos/photo-32.webp", alt: "Wide view of the IGNITE! 26 main hall from the balcony" },
 ];
 
+// Postponement landing page: the only public page while LANDING_ONLY
+// is on. Wording per Tom (Dec 2026).
+function PostponedLanding() {
+  return (
+    <Section tone="dark">
+      <Container>
+        <div className="mx-auto flex min-h-[60vh] max-w-3xl flex-col justify-center py-16">
+          <SectionHeader
+            eyebrow="IGNITE! is smouldering"
+            heading="The fire is not out."
+            lede="IGNITE! is merely postponed. We will be back."
+            as="h1"
+            tone="dark"
+          />
+          <p className="mt-8 text-body text-white/80">
+            Questions about a booking? Email{" "}
+            <a
+              href="mailto:tom@lincolnshiremarketing.co.uk"
+              className="font-semibold text-ignite-white underline underline-offset-4 hover:text-ignite-red"
+            >
+              tom@lincolnshiremarketing.co.uk
+            </a>
+            .
+          </p>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
 export default function HomePage() {
+  if (LANDING_ONLY) return <PostponedLanding />;
+
   const preview = resolvePricingPreview(new Date());
 
   return (
