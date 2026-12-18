@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SneakPeekBanner } from "@/components/SneakPeekBanner";
+import { LANDING_ONLY } from "@/lib/site/landing-only";
 import "./globals.css";
 
 // Sneak-peek banner reads request-time date, so the whole tree needs to
@@ -19,8 +20,9 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "IGNITE! 27",
-  description:
-    "IGNITE! 27. Thursday 21 January 2027. The Renaissance at Kelham Hall, Newark.",
+  description: LANDING_ONLY
+    ? "IGNITE! is smouldering, but the fire is not out. It is merely postponed."
+    : "IGNITE! 27. Thursday 21 January 2027. The Renaissance at Kelham Hall, Newark.",
 };
 
 export default function RootLayout({
