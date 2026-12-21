@@ -46,21 +46,21 @@ async function signupEmails(
 ): Promise<Response> {
   const { data, error } = await client
     .from("email_signups")
-    .select("email, source, wants_agenda_alert, wants_marketing, created_at")
+    .select("email, source, wants_topic_alert, wants_marketing, created_at")
     .order("created_at", { ascending: true });
   if (error) return new Response(`query failed: ${error.message}`, { status: 500 });
 
   interface SignupRow {
     email: string;
     source: string;
-    wants_agenda_alert: boolean;
+    wants_topic_alert: boolean;
     wants_marketing: boolean;
     created_at: string;
   }
   const csv = toCsv((data ?? []) as SignupRow[], [
     { header: "Email", value: (r) => r.email },
     { header: "Source", value: (r) => r.source },
-    { header: "Wants agenda alert", value: (r) => (r.wants_agenda_alert ? "yes" : "no") },
+    { header: "Wants alert", value: (r) => (r.wants_topic_alert ? "yes" : "no") },
     { header: "Marketing consent", value: (r) => (r.wants_marketing ? "yes" : "no") },
     { header: "Signed up", value: (r) => r.created_at },
   ]);

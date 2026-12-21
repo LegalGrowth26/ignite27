@@ -23,7 +23,7 @@ const LISTS = [
   {
     href: "/admin/emails/export/signups",
     label: "All signup-list emails",
-    detail: "Agenda and speaker alert signups from the marketing pages, with consent flags.",
+    detail: "Agenda and speaker alerts plus back-on-sale interest from the landing page (source return_delegate or return_exhibitor), with consent flags.",
   },
 ] as const;
 

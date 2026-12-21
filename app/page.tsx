@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { EmberField } from "@/components/EmberField";
+import { ReturnInterestForm } from "@/components/ReturnInterestForm";
 import { AnnouncementTicker } from "@/components/AnnouncementTicker";
 import { PartnersStrip } from "@/components/PartnersStrip";
 import { LaunchCountdown } from "@/components/LaunchCountdown";
@@ -100,26 +102,36 @@ const LAST_YEAR_PHOTOS: ReadonlyArray<{ src: string; alt: string; span?: string 
 // is on. Wording per Tom (Dec 2026).
 function PostponedLanding() {
   return (
-    <Section tone="dark">
+    <Section tone="dark" className="relative isolate overflow-hidden">
+      <EmberField />
       <Container>
-        <div className="mx-auto flex min-h-[60vh] max-w-3xl flex-col justify-center py-16">
-          <SectionHeader
-            eyebrow="IGNITE! is smouldering"
-            heading="The fire is not out."
-            lede="IGNITE! is merely postponed. We will be back."
-            as="h1"
-            tone="dark"
-          />
-          <p className="mt-8 text-body text-white/80">
-            Questions about a booking? Email{" "}
-            <a
-              href="mailto:tom@lincolnshiremarketing.co.uk"
-              className="font-semibold text-ignite-white underline underline-offset-4 hover:text-ignite-red"
-            >
-              tom@lincolnshiremarketing.co.uk
-            </a>
-            .
-          </p>
+        <div className="relative mx-auto grid min-h-[60vh] max-w-5xl items-center gap-12 py-12 md:grid-cols-2">
+          <div>
+            <SectionHeader
+              eyebrow="IGNITE! is smouldering"
+              heading="The fire is not out."
+              lede="IGNITE! is merely postponed. We will be back."
+              as="h1"
+              tone="dark"
+            />
+            <p className="mt-8 text-body text-white/80">
+              Questions about a booking? Email{" "}
+              <a
+                href="mailto:tom@lincolnshiremarketing.co.uk"
+                className="font-semibold text-ignite-white underline underline-offset-4 hover:text-ignite-red"
+              >
+                tom@lincolnshiremarketing.co.uk
+              </a>
+              .
+            </p>
+          </div>
+          <div className="rounded-3xl border border-white/15 bg-ignite-black/70 p-6 backdrop-blur-sm md:p-8">
+            <h2 className="text-h3 text-ignite-white">Be first to know when we&apos;re back.</h2>
+            <p className="mb-6 mt-2 text-small text-white/75">
+              Leave your email and we&apos;ll tell you the moment tickets and stands go back on sale.
+            </p>
+            <ReturnInterestForm />
+          </div>
         </div>
       </Container>
     </Section>

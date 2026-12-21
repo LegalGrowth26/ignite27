@@ -59,3 +59,106 @@
     display: none;
   }
 }
+
+/* Smouldering fire on the postponement landing page (EmberField).
+   Three blurred glows breathe at different speeds along the bottom
+   edge so the bed never pulses in step; sparks rise and fade. */
+.ember-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ember-glow {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -18%;
+  border-radius: 50%;
+  filter: blur(40px);
+  transform-origin: 50% 100%;
+  will-change: opacity, transform;
+}
+
+.ember-glow-deep {
+  height: 46%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(225, 29, 46, 0.55), rgba(225, 29, 46, 0) 70%);
+  animation: ember-breathe 7s ease-in-out infinite;
+}
+
+.ember-glow-mid {
+  height: 32%;
+  left: 5%;
+  right: 20%;
+  background: radial-gradient(ellipse at 40% 100%, rgba(255, 106, 24, 0.5), rgba(255, 106, 24, 0) 68%);
+  animation: ember-breathe 5.2s ease-in-out -2s infinite;
+}
+
+.ember-glow-hot {
+  height: 20%;
+  left: 30%;
+  right: 8%;
+  background: radial-gradient(ellipse at 60% 100%, rgba(255, 190, 92, 0.45), rgba(255, 190, 92, 0) 65%);
+  animation: ember-breathe 3.8s ease-in-out -1s infinite;
+}
+
+@keyframes ember-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1, 0.92);
+  }
+  35% {
+    opacity: 0.95;
+    transform: scale(1.04, 1.06);
+  }
+  60% {
+    opacity: 0.7;
+    transform: scale(0.98, 0.97);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.02, 1.1);
+  }
+}
+
+.ember-spark {
+  position: absolute;
+  bottom: -8px;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 6px 2px rgba(255, 122, 24, 0.7);
+  opacity: 0;
+  animation-name: ember-rise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ember-drift, 20px), -62vh) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember-glow {
+    animation: none;
+    opacity: 0.75;
+  }
+  .ember-spark {
+    display: none;
+  }
+}
