@@ -7,7 +7,7 @@ import {
   REF_COOKIE_NAME,
 } from "@/lib/ambassadors/attribution";
 import { BOOKINGS_PAUSED_PATH, isBookingPathPaused } from "@/lib/bookings/pause";
-import { isHiddenByLandingOnly } from "@/lib/site/landing-only";
+import { isHiddenByLandingOnly, isRetiredPaymentLink } from "@/lib/site/landing-only";
 
 // Session refresh on every matched request. Server Components cannot
 // write cookies, so lib/supabase/server-client.ts swallows setAll and
@@ -19,6 +19,15 @@ import { isHiddenByLandingOnly } from "@/lib/site/landing-only";
 // signed-in user suddenly failing auth-gated pages: /account bouncing
 // to login, or /admin 404ing via the super-admin gate.
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
+  // Withdrawn partner payment links: a plain 404, for page loads and
+  // server-action POSTs alike, so no Checkout session can be started.
+  if (isRetiredPaymentLink(request.nextUrl.pathname)) {
+    return new NextResponse("Not found", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
+  }
+
   // Postponement mode: the public site is the landing page only.
   // Checked first so booking routes land on "/" too, not on the old
   // holding page. 303 so a server-action POST arrives as a GET.

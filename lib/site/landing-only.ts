@@ -29,3 +29,16 @@ export function isHiddenByLandingOnly(pathname: string): boolean {
     (prefix) => path === prefix || path.startsWith(`${prefix}/`),
   );
 }
+
+// Partner payment links are withdrawn while the event is postponed.
+// They answer 404 rather than landing on the home page, so an old
+// link in an inbox reads as gone, not as a working page.
+const RETIRED_PREFIXES = ["/pay"] as const;
+
+export function isRetiredPaymentLink(pathname: string): boolean {
+  if (!LANDING_ONLY) return false;
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return RETIRED_PREFIXES.some(
+    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  );
+}

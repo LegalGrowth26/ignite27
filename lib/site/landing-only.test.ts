@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { LANDING_ONLY, isHiddenByLandingOnly } from "./landing-only";
+import {
+  LANDING_ONLY,
+  isHiddenByLandingOnly,
+  isRetiredPaymentLink,
+} from "./landing-only";
 
 describe.runIf(LANDING_ONLY)("isHiddenByLandingOnly", () => {
   it("hides every public marketing, booking and self-service route", () => {
@@ -39,6 +43,20 @@ describe.runIf(LANDING_ONLY)("isHiddenByLandingOnly", () => {
       "/refund-policy",
     ]) {
       expect(isHiddenByLandingOnly(path)).toBe(false);
+    }
+  });
+});
+
+describe.runIf(LANDING_ONLY)("isRetiredPaymentLink", () => {
+  it("retires partner payment links", () => {
+    for (const path of ["/pay", "/pay/", "/pay/some-token", "/pay/some-token/"]) {
+      expect(isRetiredPaymentLink(path)).toBe(true);
+    }
+  });
+
+  it("leaves everything else alone", () => {
+    for (const path of ["/", "/payments", "/admin/partners", "/api/stripe/webhook", "/attend/book"]) {
+      expect(isRetiredPaymentLink(path)).toBe(false);
     }
   });
 });
