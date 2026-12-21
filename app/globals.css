@@ -74,7 +74,7 @@
   position: absolute;
   left: -10%;
   right: -10%;
-  bottom: -18%;
+  bottom: -14%;
   border-radius: 50%;
   filter: blur(40px);
   transform-origin: 50% 100%;
@@ -82,24 +82,24 @@
 }
 
 .ember-glow-deep {
-  height: 46%;
-  background: radial-gradient(ellipse at 50% 100%, rgba(225, 29, 46, 0.55), rgba(225, 29, 46, 0) 70%);
+  height: 58%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(225, 29, 46, 0.8), rgba(225, 29, 46, 0) 70%);
   animation: ember-breathe 7s ease-in-out infinite;
 }
 
 .ember-glow-mid {
-  height: 32%;
+  height: 40%;
   left: 5%;
   right: 20%;
-  background: radial-gradient(ellipse at 40% 100%, rgba(255, 106, 24, 0.5), rgba(255, 106, 24, 0) 68%);
+  background: radial-gradient(ellipse at 40% 100%, rgba(255, 106, 24, 0.7), rgba(255, 106, 24, 0) 68%);
   animation: ember-breathe 5.2s ease-in-out -2s infinite;
 }
 
 .ember-glow-hot {
-  height: 20%;
+  height: 26%;
   left: 30%;
   right: 8%;
-  background: radial-gradient(ellipse at 60% 100%, rgba(255, 190, 92, 0.45), rgba(255, 190, 92, 0) 65%);
+  background: radial-gradient(ellipse at 60% 100%, rgba(255, 190, 92, 0.6), rgba(255, 190, 92, 0) 65%);
   animation: ember-breathe 3.8s ease-in-out -1s infinite;
 }
 
