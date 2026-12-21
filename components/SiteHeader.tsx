@@ -4,6 +4,7 @@ import { Button } from "./Button";
 import { Container } from "./Container";
 import { LogoWordmark } from "./LogoWordmark";
 import { MobileNav } from "./MobileNav";
+import { LANDING_ONLY } from "@/lib/site/landing-only";
 import { BOOK_CTA_HREF, MAIN_NAV } from "./nav-items";
 
 // Solid black at all scroll positions. Active / hover marker is a red
@@ -16,6 +17,28 @@ import { BOOK_CTA_HREF, MAIN_NAV } from "./nav-items";
 // everyone else. Do not add the link back here.
 export async function SiteHeader() {
   const accountNav = await resolveAccountNav();
+
+  // Postponement mode: logo plus the account link only. The main nav
+  // and the booking button point at pages the middleware now hides.
+  if (LANDING_ONLY) {
+    return (
+      <header className="sticky top-0 z-40 bg-ignite-black text-ignite-white">
+        <Container className="flex h-16 items-center justify-between gap-6 md:h-20">
+          <LogoWordmark tone="dark" />
+          <ul className="flex items-center gap-4 text-small text-white/70">
+            {accountNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="transition-colors hover:text-ignite-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-40 bg-ignite-black text-ignite-white">
       <Container className="flex h-16 items-center justify-between gap-6 md:h-20">
