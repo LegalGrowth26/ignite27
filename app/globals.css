@@ -70,6 +70,62 @@
   pointer-events: none;
 }
 
+.ember-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(150, 24, 10, 0.9) 0%,
+    rgba(110, 14, 12, 0.6) 28%,
+    rgba(60, 8, 10, 0.3) 55%,
+    rgba(10, 10, 10, 0) 85%
+  );
+}
+
+.ember-flame {
+  position: absolute;
+  bottom: -6vh;
+  border-radius: 50% 50% 18% 18% / 78% 78% 22% 22%;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 214, 120, 0.95) 0%,
+    rgba(255, 138, 30, 0.85) 28%,
+    rgba(225, 29, 46, 0.55) 58%,
+    rgba(225, 29, 46, 0) 78%
+  );
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation-name: ember-flicker;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ember-flicker {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1, 0.82) skewX(0deg);
+  }
+  20% {
+    opacity: 0.95;
+    transform: scale(0.94, 1.08) skewX(-4deg);
+  }
+  45% {
+    opacity: 0.75;
+    transform: scale(1.05, 0.9) skewX(3deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97, 1.16) skewX(-2deg);
+  }
+  85% {
+    opacity: 0.8;
+    transform: scale(1.02, 0.96) skewX(4deg);
+  }
+}
+
 .ember-glow {
   position: absolute;
   left: -10%;
@@ -128,7 +184,7 @@
   bottom: -8px;
   border-radius: 50%;
   background: #ffb347;
-  box-shadow: 0 0 6px 2px rgba(255, 122, 24, 0.7);
+  box-shadow: 0 0 10px 3px rgba(255, 122, 24, 0.8);
   opacity: 0;
   animation-name: ember-rise;
   animation-timing-function: ease-out;
@@ -149,7 +205,7 @@
   }
   100% {
     opacity: 0;
-    transform: translate(var(--ember-drift, 20px), -62vh) scale(0.3);
+    transform: translate(var(--ember-drift, 20px), -78vh) scale(0.3);
   }
 }
 
@@ -157,6 +213,10 @@
   .ember-glow {
     animation: none;
     opacity: 0.75;
+  }
+  .ember-flame {
+    animation: none;
+    opacity: 0.8;
   }
   .ember-spark {
     display: none;

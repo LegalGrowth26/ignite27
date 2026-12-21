@@ -114,7 +114,7 @@ function PostponedLanding() {
               as="h1"
               tone="dark"
             />
-            <p className="mt-8 text-body text-white/80">
+            <p className="mt-8 text-body text-white/90">
               Questions about a booking? Email{" "}
               <a
                 href="mailto:tom@lincolnshiremarketing.co.uk"
@@ -125,7 +125,7 @@ function PostponedLanding() {
               .
             </p>
           </div>
-          <div className="rounded-3xl border border-white/15 bg-ignite-black/70 p-6 backdrop-blur-sm md:p-8">
+          <div className="rounded-3xl border border-white/15 bg-ignite-black/80 p-6 backdrop-blur-sm md:p-8">
             <h2 className="text-h3 text-ignite-white">Be first to know when we&apos;re back.</h2>
             <p className="mb-6 mt-2 text-small text-white/75">
               Leave your email and we&apos;ll tell you the moment tickets and stands go back on sale.
